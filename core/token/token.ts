@@ -12,7 +12,7 @@ export const TokenTypes = {
     rparan: ")",
     lbrace: "{",
     rbrace: "}",
-    func: "func",
+    function: "function",
     let: "let"
 } as const;
 
@@ -21,6 +21,16 @@ export type TokenType = keyof typeof TokenTypes;
 export type Token = {
     type: TokenType,
     literal: string
+}
+
+const keywords: Record<string, TokenType> = {
+    "fn": "function",
+    "let": "let"
+}
+
+export function lookUpIdent(ident: string): TokenType {
+    const token = keywords[ident];
+    return token ?? "ident";
 }
 
 export function NewToken(tokenType: TokenType, literal: string) {
